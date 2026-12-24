@@ -1,5 +1,7 @@
 # dsh-aigc-label
 
+**中文** · [English](README.en.md)
+
 给 Office 产物写入 / 查验 AIGC 隐式标识，并在交付前离线体检。
 
 ## 这是什么
