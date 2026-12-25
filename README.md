@@ -1,6 +1,8 @@
-# dsh-aigc-label
+# aigc-label
 
 **中文** · [English](README.en.md)
+
+> 原名 `dsh-aigc-label`（npm 包名 `dsh-aigc-label` 保持兼容，旧 GitHub 地址自动 301 跳转）。现已提供全宿主通用 stdio MCP 服务（`bin/mcp-server.mjs` + `server.json`）、CLI、GitHub Action 与 DSH 插件四种用法。
 
 给 Office 产物写入 / 查验 AIGC 隐式标识，并在交付前离线体检。
 
@@ -18,12 +20,27 @@
 - `aigc_label_write`：写入标识并读回校验，不一致就报失败。
 - `aigc_label_audit`：只读扫描标识、作者、批注、修订、隐藏项、外链、宏、嵌入对象和签名。
 
+## 全宿主 MCP 接入
+
+```json
+{
+  "mcpServers": {
+    "aigc-label": {
+      "command": "node",
+      "args": ["/path/to/aigc-label/bin/mcp-server.mjs"]
+    }
+  }
+}
+```
+
+兼容 Antigravity / Claude Code / Codex / Cursor / OpenCode / Windsurf / Cline / DSH（stdio NDJSON 与 `Content-Length` 双帧格式）。
+
 ## 30 秒上手
 
 **1. 装插件**
 
 ```
-dsh plugin add github:Lee2277-t/dsh-aigc-label
+dsh plugin add github:Lee2277-t/aigc-label
 ```
 
 **2. 扫一个交付目录**（在 DSH 对话里让模型调用工具）

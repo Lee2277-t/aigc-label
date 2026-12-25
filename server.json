@@ -1,0 +1,8 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lee2277-t/aigc-label",
+  "description": "Offline GB 45438-2025 implicit AIGC metadata labeler & OOXML auditor via CLI, GitHub Action, universal stdio MCP & DSH.",
+  "version": "1.5.0",
+  "repository": { "url": "https://github.com/Lee2277-t/aigc-label", "source": "github" },
+  "packages": [{ "registryType": "npm", "identifier": "@lee2277/dsh-aigc-label", "version": "1.5.0", "transport": { "type": "stdio" } }]
+}

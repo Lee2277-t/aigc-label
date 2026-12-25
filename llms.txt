@@ -1,0 +1,13 @@
+# aigc-label
+
+> Offline GB 45438-2025 implicit AIGC label writer, verifier, and OOXML deliverable auditor for `.docx` / `.xlsx` / `.pptx` (formerly `dsh-aigc-label`, npm name `dsh-aigc-label` preserved). Works across **all AI harnesses** via its universal stdio MCP server (`bin/mcp-server.mjs`), as a standalone CLI (`cli.mjs`), as a composite GitHub Action (`action.yml`), and as a DeepSeek Harness (DSH) plugin.
+
+## Entrypoints
+
+- **Universal MCP Server (Antigravity / Claude Code / Codex / Cursor / OpenCode / Windsurf / Cline / DSH)**: `node bin/mcp-server.mjs`
+  - Supports stdio JSON-RPC 2.0 (NDJSON and `Content-Length` framing).
+  - Exposes `aigc_label_check`, `aigc_label_write`, and `aigc_label_audit`.
+- **Standalone CLI / CI Gate**: `node cli.mjs check|write|audit <path> [--report text|json|md|html]`
+- **GitHub Action**: `uses: Lee2277-t/aigc-label@v1`
+- **DSH Plugin**: `dsh plugin add github:Lee2277-t/aigc-label`
+- **Tests**: `node tests/behavior.test.mjs` and `node --test "tests/mcp.test.mjs"`
